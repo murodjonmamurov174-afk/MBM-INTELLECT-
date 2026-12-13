@@ -1,134 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MBM INTELLECT — Artificial Intelligence</title>
-<meta name="description" content="MBM INTELLECT — Sun'iy intellekt va biznes avtomatlashtirish texnologiyalari.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBM INTELLECT — Sun’iy intellekt va biznes yechimlari</title>
+<meta name="description" content="MBM INTELLECT: biznes avtomatlashtirish, ovozli murojaatlar va murojaatlarni boshqarish yechimlari.">
+<meta name="theme-color" content="#07111f">
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#07111f;
-color:white;
-}
-header{
-padding:25px 8%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #26364c;
-}
-.logo{font-size:25px;font-weight:bold;color:#43d9ff}
-.hero{
-text-align:center;
-padding:110px 20px;
-}
-h1{font-size:48px;margin-bottom:20px}
-h1 span{color:#43d9ff}
-.hero p{
-color:#bdc9d8;
-font-size:19px;
-max-width:700px;
-margin:20px auto;
-line-height:1.7;
-}
-.button{
-display:inline-block;
-padding:15px 30px;
-background:#087fba;
-color:white;
-text-decoration:none;
-border-radius:8px;
-margin-top:20px;
-}
-section{
-padding:65px 8%;
-text-align:center;
-}
-.cards{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:20px;
-}
-.card{
-background:#13243a;
-padding:30px;
-border-radius:12px;
-max-width:300px;
-flex:1 1 250px;
-}
-.card h3{color:#43d9ff}
-.card p{color:#c1ccda;line-height:1.6}
-footer{
-padding:30px;
-text-align:center;
-background:#050c16;
-color:#9aabba;
-}
+:root{--bg:#07111f;--panel:#101f33;--line:#263b55;--text:#f4f8ff;--muted:#b6c5d8;--cyan:#49d9ff;--blue:#168bc4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;background:#07111feF;border-bottom:1px solid var(--line);z-index:5;backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:1px;color:var(--cyan);font-size:21px}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}
+.hero{padding:100px 0 78px;background:radial-gradient(ellipse at 80% 10%,#0c4770 0,transparent 42%)}
+.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;max-width:850px;margin:18px 0}
+h1 span{color:var(--cyan)}.lead{max-width:720px;color:var(--muted);font-size:19px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--line);padding:12px 20px;border-radius:9px;font-weight:700;display:inline-block}.primary{background:var(--blue);border-color:var(--blue)}
+section{padding:68px 0;border-top:1px solid #17283d}h2{font-size:clamp(27px,4vw,38px);margin:0 0 12px}.sub{color:var(--muted);max-width:720px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px}.card h3{color:var(--cyan);margin:0 0 10px}.card p{color:var(--muted);margin:0}
+.tag{display:inline-block;border:1px solid #2b6680;color:#9beaff;border-radius:30px;padding:3px 10px;font-size:12px;margin-bottom:13px}
+.demo{max-width:760px;background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:15px}
+textarea{width:100%;min-height:120px;background:#081626;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:13px;font:inherit}
+button{cursor:pointer;color:white;border:0;border-radius:9px;background:var(--blue);padding:12px 18px;font:700 15px system-ui;margin-top:12px}
+#result{margin-top:15px;padding:14px;background:#081626;border-radius:9px;color:var(--muted);display:none}
+.notice{font-size:13px;color:#9eafc4;margin-top:12px}
+footer{padding:35px 0;color:#94a8be;font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:12px}.hero{padding:75px 0 60px}.nav{height:66px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">MBM INTELLECT</div>
-<div>AI TECHNOLOGY</div>
-</header>
-
-<div class="hero">
-<h1>THE FUTURE IS <span>INTELLIGENT</span></h1>
-<p>
-MBM INTELLECT — sun'iy intellekt,
-biznes avtomatlashtirish va zamonaviy
-raqamli texnologiyalar loyihasi.
-</p>
-<a class="button" href="#about">BIZ HAQIMIZDA</a>
-</div>
-
-<section id="about">
-<h2>OUR MISSION</h2>
-<p>
-Biznes jarayonlarini sun'iy intellekt yordamida
-soddalashtirish, inson mehnatini yengillashtirish
-va yangi texnologik imkoniyatlar yaratish.
-</p>
-</section>
-
-<section>
-<h2>OUR TECHNOLOGIES</h2>
-<div class="cards">
-
-<div class="card">
-<h3>MBM BUSINESS AI</h3>
-<p>Biznes jarayonlarini avtomatlashtirish va boshqarish.</p>
-</div>
-
-<div class="card">
-<h3>MBM VOICE AI</h3>
-<p>O'zbek tilidagi ovozli murojaatlarni matnga aylantirish va tahlil qilish.</p>
-</div>
-
-<div class="card">
-<h3>MBM COMPLAINT CONTROL</h3>
-<p>Murojaat va shikoyatlarni aniqlash, saralash va tahlil qilish.</p>
-</div>
-
-</div>
-</section>
-
-<section>
-<h2>FOUNDER</h2>
-<h3>Murodjon Burkhonovich Mamurov</h3>
-<p>Founder of MBM INTELLECT</p>
-</section>
-
-<footer>
-© 2026 MBM INTELLECT. All Rights Reserved.
-<br><br>
-Artificial Intelligence • Innovation • Technology
-</footer>
-
-</body>
-</html>
+<header><div class="wrap nav"><a class="brand" href="#">MBM INTELLECT</a><nav class="navlinks"><a href="#services">Yechimlar</a><a href="#demo">Demo</a><a href="#about">Loyiha haqida</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="eyebrow">Technology • Automation • AI</div>
+<h1>Biznes uchun <span>aqlli raqamli</span> yechimlar</h1>
+<p class="lead">MBM INTELLECT — biznes jarayonlarini soddalashtirish, mijozlar murojaatlarini tartibga solish va o‘zbek tilidagi raqamli xizmatlarni rivojlantirishga qaratilgan texnologik loyiha.</p>
+<div class="actions"><a class="btn primary" href="#services">Yechimlarni ko‘rish</a><a class="btn" href="#demo">Interaktiv demoni sinash</a></div></div></div>
+<section id="services"><div class="wrap"><h2>MBM yechimlari</h2><p class="sub">Loyiha uchta asosiy yo‘nalishga ajratilgan. Quyidagilar mahsulot yo‘nalishlari; to‘liq server xizmatlari hali ulanmagan.</p>
+<div class="grid">
+<article class="card"><span class="tag">01 · BUSINESS</span><h3>MBM BUSINESS AI</h3><p>Takrorlanuvchi ishlarni avtomatlashtirish, ish jarayonlarini tartibga solish va boshqaruv uchun raqamli vositalar.</p></article>
+<article class="card"><span class="tag">02 · VOICE</span><h3>MBM VOICE AI</h3><p>O‘zbek tilidagi ovozli murojaatlarni matnga aylantirish va keyingi tahlil jarayonlariga tayyorlash yo‘nalishi.</p></article>
+<article class="card"><span class="tag">03 · CONTROL</span><h3>MBM COMPLAINT CONTROL</h3><p>Murojaat va shikoyatlarni mavzu hamda ustuvorlik bo‘yicha saralashga mo‘ljallangan yo‘nalish.</p></article>
+</div></div></section>
+<section id="demo"><div class="wrap"><h2>Murojaat tahlili — sinov demo</h2><p class="sub">Matn kiriting. Demo kalit so‘zlar asosida taxminiy toifani ko‘rsatadi; bu sun’iy intellekt modeli emas va natija serverga yuborilmaydi.</p>
+<div class="demo"><label for="complaint"><b>Murojaat matni</b></label><textarea id="complaint" placeholder="Masalan: Buyurtmam kechikdi, iltimos yordam bering..."></textarea><button id="analyze">Matnni tahlil qilish</button><div id="result" role="status"></div><div class="notice">Sinov rejimi: shaxsiy yoki maxfiy ma’lumotlarni kiritmang.</div></div>
+</div></section>
+<section id="about"><div class="wrap"><h2>Loyiha haqida</h2><p class="sub">MBM INTELLECT’ning maqsadi — foydali, tushunarli va mahalliy ehtiyojlarga mos raqamli mahsulotlar yaratish. Platformaning foydalanuvchi hisobi, haqiqiy balans, to‘lov va AI serveri hozircha ishga tushirilmagan.</p><div class="card"><h3>Asoschi</h3><p>Murodjon Burkhonovich Mamurov · MBM INTELLECT asoschisi</p></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 MBM INTELLECT. Barcha huquqlar himoyalangan.</div></footer>
+<script>
+document.getElementById('analyze').addEventListener('click',()=>{
+ const t=document.getElementById('complaint').value.toLowerCase().trim(), box=document.getElementById('result');
+ if(!t){box.style.display='block';box.textContent='Iltimos, avval murojaat matnini kiriting.';return;}
+ const groups=[
+  {name:'To‘lov yoki moliya',words:['pul','to‘lov','tolov','hisob','karta','qarz','balans']},
+  {name:'Buyurtma yoki xizmat',words:['buyurtma','yetkaz','kechik','xizmat','mahsulot']},
+  {name:'Texnik muammo',words:['xato','ishlam','ochilmay','sayt','ilova','parol','kirish']},
+  {name:'Shikoyat yoki norozilik',words:['shikoyat','norozi','sifatsiz','muammo','aldash']}
+ ];
+ let found=groups.filter(g=>g.words.some(w=>t.includes(w))).map(g=>g.name);
+ box.style.display='block';
+ box.textContent='Demo natijasi: '+(found.length?found.join('; '):'Aniq toifa topilmadi')+'. Operator tekshiruvi talab qilinadi.';
+});
+</script>
+</body></html>
