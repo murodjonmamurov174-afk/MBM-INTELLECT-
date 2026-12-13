@@ -1,20 +1,20 @@
 # MBM INTELLECT — Backend setup
 
-The public GitHub Pages site is a static front end. This repository now includes the first secure database schema for a real backend.
+## Files added
+- `supabase/schema.sql`: database tables, profile creation trigger and Row Level Security.
+- `supabase/client.js`: browser-side auth, request submission, request listing and posted-ledger reading helpers.
+- `supabase-config.example.js`: safe configuration template.
 
-## Stage 1: create the database
-1. Create a Supabase project at https://supabase.com/dashboard.
-2. Save the database password privately. Never send it in chat.
-3. Open SQL Editor in the new project.
-4. Copy all of `supabase/schema.sql`, run it, and confirm there are no errors.
-5. In Project Settings → API, copy the Project URL and the publishable/anon key. These are intended for browser use when Row Level Security is enabled. Never expose the service_role key.
+## Required one-time setup
+1. Create a Supabase project: https://supabase.com/dashboard.
+2. Open SQL Editor and run the complete `supabase/schema.sql` file.
+3. Copy `supabase-config.example.js` to the repository root as `supabase-config.js`.
+4. Replace the two placeholders with the Project URL and publishable/anon key from Project Settings → API.
+5. Do not use or publish the secret/service_role key. Do not commit real customer secrets.
 
-## What the schema provides
-- User profiles linked to Supabase Auth.
-- Private service requests for the three MBM service categories.
-- A read-only-to-user financial ledger.
-- Row Level Security policies so users can only read their own records.
-- No client-side ability to mint balance or fabricate payments.
-
-## Important
-No payment provider, real deposits/withdrawals, AI inference, or production backend is active yet. Payment verification and ledger writes must be implemented in trusted server-side functions. Do not enter real customer data until those services and privacy/security controls are reviewed.
+## Security and current limits
+- RLS restricts profiles, requests and ledger reads to the signed-in owner.
+- Browser clients can create their own service requests but cannot create or edit ledger entries.
+- A displayed balance must be calculated only from verified, posted ledger entries.
+- Payment provider webhooks, server-side ledger posting, AI services, email verification policy and production monitoring are not configured yet.
+- Do not collect real customer information until privacy notices, access controls and production security have been reviewed.
