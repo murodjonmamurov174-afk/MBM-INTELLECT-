@@ -25,6 +25,14 @@ button{cursor:pointer;color:white;border:0;border-radius:9px;background:var(--bl
 #result{margin-top:15px;padding:14px;background:#081626;border-radius:9px;color:var(--muted);display:none}
 .notice{font-size:13px;color:#9eafc4;margin-top:12px}
 footer{padding:35px 0;color:#94a8be;font-size:14px}
+.authgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.authbox{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:14px}
+.authbox input,.authbox select,.authbox textarea{width:100%;margin:7px 0 12px;background:#081626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}
+.authbox label{font-size:14px;color:var(--muted)}
+.status{padding:12px 14px;border:1px solid var(--line);border-radius:9px;color:var(--muted);margin:15px 0}
+.status.good{border-color:#287d59;color:#9ff0c4}.status.bad{border-color:#a64d4d;color:#ffb4b4}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:12px}.hero{padding:75px 0 60px}.nav{height:66px}}
 </style>
 </head>
@@ -44,6 +52,26 @@ footer{padding:35px 0;color:#94a8be;font-size:14px}
 <section id="demo"><div class="wrap"><h2>Murojaat tahlili — sinov demo</h2><p class="sub">Matn kiriting. Demo kalit so‘zlar asosida taxminiy toifani ko‘rsatadi; bu sun’iy intellekt modeli emas va natija serverga yuborilmaydi.</p>
 <div class="demo"><label for="complaint"><b>Murojaat matni</b></label><textarea id="complaint" placeholder="Masalan: Buyurtmam kechikdi, iltimos yordam bering..."></textarea><button id="analyze">Matnni tahlil qilish</button><div id="result" role="status"></div><div class="notice">Sinov rejimi: shaxsiy yoki maxfiy ma’lumotlarni kiritmang.</div></div>
 </div></section>
+
+<section id="account"><div class="wrap"><h2>Shaxsiy kabinet</h2>
+<p class="sub">Hisob ochish, xizmatga murojaat yuborish va serverda tasdiqlangan balansni ko‘rish.</p>
+<div id="backendStatus" class="status">Backend ulanishi tekshirilmoqda…</div>
+<div class="authgrid" id="authPanel">
+<div class="authbox"><h3>Ro‘yxatdan o‘tish</h3>
+<form id="signupForm"><label>Ism</label><input name="fullName" autocomplete="name" required maxlength="100"><label>Email</label><input name="email" type="email" autocomplete="email" required><label>Parol (kamida 8 belgi)</label><input name="password" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Hisob yaratish</button></form></div>
+<div class="authbox"><h3>Tizimga kirish</h3>
+<form id="loginForm"><label>Email</label><input name="email" type="email" autocomplete="email" required><label>Parol</label><input name="password" type="password" autocomplete="current-password" required><button type="submit">Kirish</button></form></div>
+</div>
+<div id="userPanel" class="hidden">
+<div class="authbox"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 id="welcome">Kabinet</h3><p class="small">Balans faqat server tasdiqlagan yozuvlardan hisoblanadi.</p></div><button id="logoutBtn" type="button">Chiqish</button></div>
+<div id="balanceBox" class="status">Balans yuklanmoqda…</div>
+<h3>Xizmatga buyurtma</h3>
+<form id="requestForm"><label>Xizmat turi</label><select name="service" required><option value="BUSINESS_AI">MBM BUSINESS AI</option><option value="VOICE_AI">MBM VOICE AI</option><option value="COMPLAINT_CONTROL">MBM COMPLAINT CONTROL</option></select><label>Mavzu</label><input name="subject" required maxlength="160"><label>Batafsil</label><textarea name="details" required maxlength="5000"></textarea><button type="submit">Murojaat yuborish</button></form>
+<h3>Мурожаатларим</h3><div id="requestsBox" class="small">Юкланмоқда…</div>
+<h3>Баланс ҳаракати</h3><div id="ledgerBox" class="small">Юкланмоқда…</div>
+</div></div>
+<p class="notice">Эслатма: балансни фойдаланувчи ўзгартиролмайди. Тўлов кирими фақат тўлов провайдери серверда тасдиқлаганидан кейин ҳисобга олинади.</p>
+</div></section>
 <section id="about"><div class="wrap"><h2>Loyiha haqida</h2><p class="sub">MBM INTELLECT’ning maqsadi — foydali, tushunarli va mahalliy ehtiyojlarga mos raqamli mahsulotlar yaratish. Platformaning foydalanuvchi hisobi, haqiqiy balans, to‘lov va AI serveri hozircha ishga tushirilmagan.</p><div class="card"><h3>Asoschi</h3><p>Murodjon Burkhonovich Mamurov · MBM INTELLECT asoschisi</p></div></div></section>
 </main>
 <footer><div class="wrap">© 2026 MBM INTELLECT. Barcha huquqlar himoyalangan.</div></footer>
@@ -61,5 +89,44 @@ document.getElementById('analyze').addEventListener('click',()=>{
  box.style.display='block';
  box.textContent='Demo natijasi: '+(found.length?found.join('; '):'Aniq toifa topilmadi')+'. Operator tekshiruvi talab qilinadi.';
 });
+</script>
+
+<script type="module">
+const statusEl=document.getElementById('backendStatus');
+const authPanel=document.getElementById('authPanel');
+const userPanel=document.getElementById('userPanel');
+let api=null;
+const money=(n,c)=>new Intl.NumberFormat('uz-UZ',{maximumFractionDigits:2}).format(n)+' '+c;
+function showStatus(message,kind=''){statusEl.textContent=message;statusEl.className='status '+kind;}
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
+function safe(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function refresh(){
+ const {data:{user}}=await api.mbmSupabase.auth.getUser();
+ authPanel.classList.toggle('hidden',!!user);userPanel.classList.toggle('hidden',!user);
+ if(!user)return;
+ document.getElementById('welcome').textContent='Xush kelibsiz, '+(user.user_metadata?.full_name||user.email);
+ const [{data:ledger,error:le},{data:req,error:re}]=await Promise.all([api.getMyLedger(),api.getMyRequests()]);
+ if(le)throw le;if(re)throw re;
+ const totals={UZS:0,USD:0};
+ (ledger||[]).forEach(x=>totals[x.currency]=(totals[x.currency]||0)+(x.entry_type==='credit'?1:-1)*Number(x.amount));
+ document.getElementById('balanceBox').textContent='UZS: '+money(totals.UZS,'UZS')+'  |  USD: '+money(totals.USD,'USD');
+ document.getElementById('requestsBox').innerHTML=req?.length?'<table><tr><th>Xizmat</th><th>Mavzu</th><th>Holat</th><th>Sana</th></tr>'+req.map(x=>'<tr><td>'+safe(x.service_code)+'</td><td>'+safe(x.subject)+'</td><td>'+safe(x.status)+'</td><td>'+new Date(x.created_at).toLocaleDateString('uz-UZ')+'</td></tr>').join('')+'</table>':'Hozircha murojaat yo‘q.';
+ document.getElementById('ledgerBox').innerHTML=ledger?.length?'<table><tr><th>Tur</th><th>Miqdor</th><th>Izoh</th><th>Sana</th></tr>'+ledger.map(x=>'<tr><td>'+safe(x.entry_type)+'</td><td>'+money(x.amount,x.currency)+'</td><td>'+safe(x.description||'—')+'</td><td>'+new Date(x.created_at).toLocaleDateString('uz-UZ')+'</td></tr>').join('')+'</table>':'Tasdiqlangan moliyaviy yozuvlar yo‘q.';
+}
+try{
+ api=await import('./supabase/client.js');
+ showStatus('Backend moduli topildi. Supabase bilan aloqa tekshirilmoqda…');
+ const {data:{session},error}=await api.mbmSupabase.auth.getSession();
+ if(error)throw error;
+ showStatus('Supabase ulandi. Hisobingizga kiring yoki ro‘yxatdan o‘ting.','good');
+ await refresh();
+ api.mbmSupabase.auth.onAuthStateChange(()=>setTimeout(()=>refresh().catch(e=>showStatus('Kabinet xatosi: '+e.message,'bad')),0));
+}catch(e){
+ showStatus('Backend hali ulanmagan: Supabase loyiha URL manzili va ochiq publishable/anon kaliti sozlanmagan yoki serverga ulanib bo‘lmadi.','bad');
+}
+document.getElementById('signupForm').addEventListener('submit',async e=>{e.preventDefault();if(!api)return;try{const d=formData(e.target);const {error}=await api.signUp(d.email,d.password,d.fullName);if(error)throw error;showStatus('Ro‘yxatdan o‘tish so‘rovi yuborildi. Email tasdiqlash talab qilinishi mumkin.','good');}catch(x){showStatus(x.message,'bad');}});
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!api)return;try{const d=formData(e.target);const {error}=await api.signIn(d.email,d.password);if(error)throw error;await refresh();showStatus('Tizimga muvaffaqiyatli kirdingiz.','good');}catch(x){showStatus(x.message,'bad');}});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{if(!api)return;const {error}=await api.signOut();if(error)showStatus(error.message,'bad');else await refresh();});
+document.getElementById('requestForm').addEventListener('submit',async e=>{e.preventDefault();if(!api)return;try{const d=formData(e.target);const {error}=await api.submitServiceRequest(d.service,d.subject,d.details);if(error)throw error;e.target.reset();await refresh();showStatus('Murojaatingiz qabul qilindi.','good');}catch(x){showStatus(x.message,'bad');}});
 </script>
 </body></html>
