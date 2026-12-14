@@ -12,10 +12,10 @@ Tekshiruv sanasi: 2026-12-15
 ## To‘lov qabul qilish variantlari
 
 ### 1. Click Business — eng sodda boshlang‘ich yo‘l
-Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxslarni qabul qilishini bildiradi. O‘zini o‘zi band qilganlar uchun Click Business ilovasida QR va hisob yuborish orqali to‘lov qabul qilish yo‘li bor. Bunda faoliyat turi amaldagi ruxsat etilgan ro‘yxatga mos bo‘lishi, foydalanuvchi identifikatsiyadan o‘tishi va Soliqdagi o‘zini o‘zi band qilganlik sertifikati talab qilinadi. 2026-yil ro‘yxatida dasturiy ta’minot, axborot tizimlari va veb-saytlarni ishlab chiqish/texnik qo‘llab-quvvatlash yo‘nalishi bor; MBM amalda aynan shu faoliyatga mos xizmat ko‘rsatsa, mos kodni Soliqdagi ro‘yxatdan tekshirish kerak. Xizmat mazmuniga mos kelmaydigan faoliyat kodini tanlamaslik kerak. Bu yo‘l avtomatik ravishda MBM saytiga API/webhook ulab bermaydi — avval QR/hisob orqali qo‘lda qabul qilish mumkin.
+Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxslarni qabul qilishini bildiradi. O‘zini o‘zi band qilganlar uchun Click Business ilovasida QR va hisob yuborish orqali to‘lov qabul qilish yo‘li bor. Bunda faoliyat turi amaldagi ruxsat etilgan ro‘yxatga mos bo‘lishi, foydalanuvchi identifikatsiyadan o‘tishi va Soliqdagi o‘zini o‘zi band qilganlik sertifikati talab qilinadi. 2026-yil 1-yanvardan amal qiladigan PF-50-son Farmon 2-ilovasining 32-bandida dasturiy ta’minot, axborot tizimlari, mobil ilovalar va veb-saytlarni ishlab chiqish hamda texnik qo‘llab-quvvatlash bevosita ko‘rsatilgan; MBM amalda aynan shu xizmatni bajarsa, Soliq ilovasida shu faoliyatni tanlash imkoniyatini tekshirish kerak. Xizmat mazmuniga mos kelmaydigan faoliyat kodini tanlamaslik kerak. Bu yo‘l avtomatik ravishda MBM saytiga API/webhook ulab bermaydi — avval QR/hisob orqali qo‘lda qabul qilish mumkin.
 - Rasmiy ro‘yxatdan o‘tish: https://business.click.uz/uz/register
 - O‘zini o‘zi band qilganlar yo‘riqnomasi: https://business.click.uz/uz/employed
-- 2026-yildagi ruxsat etilgan faoliyatlar ro‘yxati: https://lex.uz/docs/4849605
+- 2026-yildagi ruxsat etilgan faoliyatlar ro‘yxati: https://www.lex.uz/uz/acts/7444738
 - Sayt API integratsiyasi uchun Click merchant tasdig‘i va server tomonda callback tekshiruvi kerak.
 
 ### 2. Payme Business
