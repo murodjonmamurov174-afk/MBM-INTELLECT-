@@ -9,6 +9,10 @@ Rasmiy sayt: https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
 - Murojaat tahlili tugmasi hozircha brauzer ichidagi kalit-so'zli demo; AI serveriga so'rov yubormaydi.
 - Foydalanuvchi hisobi, haqiqiy balans, to'lov qabul qilish va daromad hisoblash tizimlari ulanmagan.
 
+## Ishga tushirish va to‘lov variantlari
+
+O‘zbekistonda Click Business, Payme Business va OCTO ulanish yo‘llari, merchant talablari va xavfsiz ishga tushirish tartibi: [`LAUNCH_OPTIONS_UZ.md`](LAUNCH_OPTIONS_UZ.md).
+
 ## Avtomatik tekshiruvlar
 
 Har bir push va pull request'da GitHub Actions quyidagilarni tekshiradi:
