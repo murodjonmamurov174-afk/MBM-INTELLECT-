@@ -94,4 +94,4 @@ const language=document.getElementById("language");
 function setLanguage(code){const t=translations[code]||translations.uz;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});const h=document.querySelector("h1");if(h){const titles={uz:["Biznesdagi ishlarni ","tartibga solamiz"],en:["We make business workflows ","simpler"],ru:["Упрощаем ","бизнес-процессы"],tr:["İş süreçlerini ","kolaylaştırıyoruz"],ar:["نبسّط ","إجراءات الأعمال"]};h.textContent=(titles[code]||titles.uz).join("");}localStorage.setItem("mbm-language",code);}
 language.addEventListener("change",e=>setLanguage(e.target.value));
 const saved=localStorage.getItem("mbm-language")||"uz";language.value=saved;setLanguage(saved);
-</script></body></html>
+</script><script type="module" src="./account.js"></script></body></html>
