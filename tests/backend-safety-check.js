@@ -17,5 +17,9 @@ assert.doesNotMatch(client, /from\(['"]ledger_entries['"]\)\s*\.insert/i, 'Brows
 assert.match(billing, /Users can create own pending payment orders/i);
 assert.match(billing, /status = 'pending'/i);
 assert.match(billing, /Intentionally no browser policies/i);
+assert.match(billing, /create or replace function public\\.validate_payment_order/i, 'Payment order validation trigger is missing.');
+assert.match(billing, /new\\.amount <> selected_plan\\.amount/i, 'Payment amount must match the active plan.');
+assert.match(billing, /new\\.currency <> selected_plan\\.currency/i, 'Payment currency must match the active plan.');
+assert.match(billing, /new\\.status := 'pending'/i, 'Client-created payment orders must remain pending.');
 
 console.log('MBM backend safety checks passed.');
