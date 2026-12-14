@@ -24,7 +24,7 @@ for (const id of requiredIds) {
   assert(idSet.has(id), `Required UI element missing: ${id}`);
 }
 
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m => m[1]);
+const scripts = html.split('<script>').slice(1).map(part => part.split('</script>')[0]);
 assert(scripts.length >= 2, 'Expected application scripts were not found');
 for (let i = 0; i < scripts.length; i++) {
   new vm.Script(scripts[i], { filename: `inline-script-${i + 1}.js` });
