@@ -16,6 +16,7 @@ Paynet'нинг расмий Xolis хизмати ўзини ўзи банд қ�
 
 Ишга тушириш тартиби: Paynet иловасини ўрнатиш → Xolis хизматини очиш → Face ID орқали шахсни тасдиқлаш → рухсат этилган фаолият турини танлаш → QR/ҳаволани олиш ва мижозга юбориш. Xolis FAQ'га кўра, Paynet картасига чиқариш 0%, Uzcard/HUMO картасига 0,9%, банк ҳисоб рақамига 1%, нақд олиш 1% комиссия билан амалга оширилади. Бу комиссиялар Xolis FAQ'даги шартлар; уланишдан олдин иловадаги амалдаги тарифни текшириш керак.
 - Rasmiy Xolis: https://paynet.uz/uz/xolis
+- Android ilovasi: https://play.google.com/store/apps/details?id=uz.paynet.xolis
 - Komissiya va yechib olish shartlari: https://paynet.uz/uz/xolis/faq
 
 ### 2. Click Business — muqobil QR yo‘li
