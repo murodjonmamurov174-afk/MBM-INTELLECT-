@@ -32,6 +32,12 @@ for (let i = 0; i < scripts.length; i++) {
 
 assert(html.includes('mailto:Murodjonmamurov174@outlook.com'), 'Email handoff missing');
 assert(html.includes('navigator.clipboard.writeText(value)'), 'Copy fallback missing');
+assert(html.includes('href="./privacy.html"'), 'Privacy notice link missing from homepage.');
+const privacy = fs.readFileSync('privacy.html', 'utf8');
+assert(privacy.includes('Maxfiylik haqida qisqa bildirishnoma'), 'Privacy notice page missing.');
+assert(privacy.includes('Murodjonmamurov174@outlook.com'), 'Privacy contact email missing.');
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+assert(sitemap.includes('/privacy.html'), 'Privacy notice missing from sitemap.');
 console.log('MBM smoke checks passed: HTML IDs, anchors, labels, required controls, JS syntax, email and copy flows.');
 
 assert(html.includes('src="./account.js"'), 'Supabase account module is not loaded');
