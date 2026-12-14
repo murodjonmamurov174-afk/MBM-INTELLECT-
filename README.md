@@ -9,6 +9,15 @@ Rasmiy sayt: https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
 - Murojaat tahlili tugmasi hozircha brauzer ichidagi kalit-so'zli demo; AI serveriga so'rov yubormaydi.
 - Foydalanuvchi hisobi, haqiqiy balans, to'lov qabul qilish va daromad hisoblash tizimlari ulanmagan.
 
+## Avtomatik tekshiruvlar
+
+Har bir push va pull request'da GitHub Actions quyidagilarni tekshiradi:
+
+- HTML ID'lari, ichki havolalar, label bog'lanishlari va JavaScript sintaksisi.
+- Backend xavfsizlik qoidalari: maxfiy kalitlar brauzer fayllarida bo'lmasligi, ledger yozuvlari faqat server tomonda bajarilishi va to'lov buyurtmalari dastlab `pending` bo'lishi.
+
+Tekshiruvlar: `node tests/smoke-check.js` va `node tests/backend-safety-check.js`.
+
 ## Ishga tushirish
 
 GitHub Pages sozlamalarida `main` branch va `/(root)` papkasi tanlangan bo'lishi kerak. Sayt `index.html` faylidan ochiladi.
