@@ -22,5 +22,8 @@ assert.match(billing, /new\.amount <> selected_plan\.amount/i, 'Payment amount m
 assert.match(billing, /new\.currency <> selected_plan\.currency/i, 'Payment currency must match the active plan.');
 assert.match(billing, /new\.status := 'pending'/i, 'Client-created payment orders must remain pending.');
 assert.match(billing, /new\.provider_order_id := null/i, 'Clients must not choose provider order identifiers.');
+assert.match(billing, /security definer/i, 'Plan price validation must bypass client RLS safely.');
+assert.match(billing, /set search_path = pg_catalog, public, pg_temp/i, 'Security-definer function must pin its search path.');
+assert.match(billing, /before insert on public\.payment_orders/i, 'Payment validation must run before insert.');
 
 console.log('MBM backend safety checks passed.');
