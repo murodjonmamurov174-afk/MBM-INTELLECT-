@@ -33,3 +33,9 @@ for (let i = 0; i < scripts.length; i++) {
 assert(html.includes('mailto:Murodjonmamurov174@outlook.com'), 'Email handoff missing');
 assert(html.includes('navigator.clipboard.writeText(value)'), 'Copy fallback missing');
 console.log('MBM smoke checks passed: HTML IDs, anchors, labels, required controls, JS syntax, email and copy flows.');
+
+assert(html.includes('src="./account.js"'), 'Supabase account module is not loaded');
+for (const id of ['accountName','accountEmail','accountPassword','accountSignup','accountLogin','accountLogout','accountRefresh','accountStatus','myRequests','myLedger']) {
+  assert(idSet.has(id), `Account UI element missing: ${id}`);
+}
+assert(fs.existsSync('account.js'), 'Supabase account module is missing');
