@@ -12,6 +12,7 @@ assert.match(config, /YOUR_PUBLIC_PUBLISHABLE_OR_ANON_KEY/, 'Public key must rem
 assert.doesNotMatch(config.split('\n').filter(line => !line.trimStart().startsWith('//')).join('\n'), /service_role|sb_secret_/i, 'A server secret must never appear in browser config.');
 assert.doesNotMatch(client.split('\n').filter(line => !line.trimStart().startsWith('//')).join('\n'), /service_role|sb_secret_/i, 'A server secret must never appear in browser client code.');
 assert.match(schema, /alter table public\.ledger_entries enable row level security/i);
+assert.match(schema, /security definer set search_path = pg_catalog, public, pg_temp/i, 'Auth trigger function must pin its search path.');
 assert.match(schema, /Users can view own ledger entries/i);
 assert.doesNotMatch(client, /from\(['"]ledger_entries['"]\)\s*\.insert/i, 'Browser client must not write ledger entries.');
 assert.match(billing, /Users can create own pending payment orders/i);
