@@ -58,8 +58,8 @@ $('makeRequest').addEventListener('click',()=>{
  const need=$('need').value.trim();if(!need){$('requestResult').textContent='Iltimos, talabingizni yozing.';return;}
  const contact=$('customerContact').value.trim();
  if(!contact){$('requestResult').textContent='Aloqa telefoningiz yoki emailingizni kiriting.';return;}
- const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(contact);
- const phoneDigits=contact.replace(/\\D/g,'');
+ const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+ const phoneDigits=contact.replace(/\D/g,'');
  const isPhone=phoneDigits.length>=9&&phoneDigits.length<=15;
  if(!isEmail&&!isPhone){$('requestResult').textContent='Telefon raqamini xalqaro formatda yoki to‘g‘ri email manzilini kiriting.';return;}
  const body='MBM INTELLECT — xizmat so‘rovi\nYo‘nalish: '+$('service').value+'\nTalab: '+need+'\nMijoz aloqasi: '+contact;
