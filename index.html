@@ -56,7 +56,8 @@ $('analyze').addEventListener('click',()=>{
 $('clear').addEventListener('click',()=>{$('complaint').value='';$('result').style.display='none';});
 $('makeRequest').addEventListener('click',()=>{
  const need=$('need').value.trim();if(!need){$('requestResult').textContent='Iltimos, talabingizni yozing.';return;}
- const contact=$('customerContact').value.trim();if(!contact){$('requestResult').textContent='Aloqa telefoningiz yoki emailingizni kiriting.';return;}\n const body='MBM INTELLECT — xizmat so‘rovi\nYo‘nalish: '+$('service').value+'\nTalab: '+need+'\nMijoz aloqasi: '+contact;
+ const contact=$('customerContact').value.trim();if(!contact){$('requestResult').textContent='Aloqa telefoningiz yoki emailingizni kiriting.';return;}
+ const body='MBM INTELLECT — xizmat so‘rovi\nYo‘nalish: '+$('service').value+'\nTalab: '+need+'\nMijoz aloqasi: '+contact;
  $('requestResult').textContent=body;$('requestResult').dataset.copy=body;
 });
 $('sendRequest').addEventListener('click',()=>{
