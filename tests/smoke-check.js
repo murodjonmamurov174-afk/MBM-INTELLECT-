@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync('index.html', 'utf8');
 const assert = require('node:assert/strict');
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 assert(ids.length > 0, 'No HTML element IDs found');
 assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML IDs found');
 
