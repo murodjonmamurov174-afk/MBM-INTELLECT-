@@ -14,6 +14,8 @@ assert.doesNotMatch(client.split('\n').filter(line => !line.trimStart().startsWi
 assert.match(schema, /alter table public\.ledger_entries enable row level security/i);
 assert.match(schema, /security definer set search_path = pg_catalog, public, pg_temp/i, 'Auth trigger function must pin its search path.');
 assert.match(schema, /Users can view own ledger entries/i);
+assert.match(schema, /service_requests_subject_length_check[\s\S]*?char_length\(subject\) between 1 and 160/i, 'Database must cap request subject length.');
+assert.match(schema, /service_requests_details_length_check[\s\S]*?char_length\(details\) between 1 and 5000/i, 'Database must cap request details length.');
 assert.doesNotMatch(client, /from\(['"]ledger_entries['"]\)\s*\.insert/i, 'Browser client must not write ledger entries.');
 assert.match(billing, /Users can create own pending payment orders/i);
 assert.match(billing, /status = 'pending'/i);
