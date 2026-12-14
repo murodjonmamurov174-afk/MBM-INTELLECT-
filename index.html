@@ -28,7 +28,7 @@ section{padding:58px 0;border-top:1px solid #17283d}h2{font-size:clamp(26px,4vw,
 <div class="tool"><label for="complaint">Mijoz murojaati</label><textarea id="complaint" maxlength="5000" placeholder="Masalan: Buyurtmam uch kundan beri kelmadi, pulimni qaytarishingizni so‘rayman..."></textarea><div class="actions2"><button class="primary" id="analyze">Murojaatni saralash</button><button id="clear">Tozalash</button></div><div id="result" aria-live="polite"></div><div class="notice">Demo avtomatik kalit-so‘z tahlilidir, sun’iy intellekt modeli yoki rasmiy qaror emas. Muhim holatlarni mutaxassis tekshirishi kerak.</div></div>
 </div></section>
 <section id="order"><div class="wrap"><h2>Xizmat bo‘yicha so‘rov tayyorlash</h2><p class="sub">Kerakli yo‘nalish va talabni kiriting. Tugma sizga tayyor so‘rov matnini yaratadi — nusxa olib, MBM jamoasiga yuborishingiz mumkin. Hozircha serverga avtomatik yuborish yoqilmagan.</p>
-<div class="tool"><label for="service">Xizmat yo‘nalishi</label><select id="service"><option>Biznes jarayonlarini tartibga solish</option><option>Murojaatlarni saralash tizimi</option><option>Ovozli murojaatlar bilan ishlash</option><option>Boshqa raqamli yechim</option></select><label for="need">Sizga nima kerak?</label><textarea id="need" maxlength="3000" placeholder="Muammo, kerakli natija va aloqa uchun qulay usulni yozing..."></textarea><div class="actions2"><button class="primary" id="makeRequest">So‘rov matnini tayyorlash</button><button id="copyRequest">Nusxa olish</button></div><div id="requestResult" class="notice" aria-live="polite"></div></div>
+<div class="tool"><label for="service">Xizmat yo‘nalishi</label><select id="service"><option>Biznes jarayonlarini tartibga solish</option><option>Murojaatlarni saralash tizimi</option><option>Ovozli murojaatlar bilan ishlash</option><option>Boshqa raqamli yechim</option></select><label for="need">Sizga nima kerak?</label><textarea id="need" maxlength="3000" placeholder="Muammo, kerakli natija va aloqa uchun qulay usulni yozing..."></textarea><div class="actions2"><button class="primary" id="makeRequest">So‘rov matnini tayyorlash</button><button id="sendRequest">MBM’га юбориш</button><button id="copyRequest">Nusxa olish</button></div><div id="requestResult" class="notice" aria-live="polite"></div></div>
 </div></section>
 <section><div class="wrap"><h2>Platformaning haqiqiy holati</h2><div class="steps"><div class="step">Sayt GitHub Pages orqali joylashtirilgan.</div><div class="step">Murojaat saralash demosi brauzerda ishlaydi.</div><div class="step">Foydalanuvchi kabineti, haqiqiy balans, to‘lov qabul qilish va server AI hozircha ulanmagan; soxta balans yoki to‘lov ko‘rsatilmaydi.</div></div></div></section>
 </main><footer><div class="wrap">© 2026 MBM INTELLECT · Raqamli yechimlar loyihasi</div></footer>
@@ -58,6 +58,14 @@ $('makeRequest').addEventListener('click',()=>{
  const need=$('need').value.trim();if(!need){$('requestResult').textContent='Iltimos, talabingizni yozing.';return;}
  const body='MBM INTELLECT — xizmat so‘rovi\nYo‘nalish: '+$('service').value+'\nTalab: '+need+'\n\nAloqa ma’lumotim: [telefon yoki emailni kiriting]';
  $('requestResult').textContent=body;$('requestResult').dataset.copy=body;
+});
+$('sendRequest').addEventListener('click',()=>{
+ const value=$('requestResult').dataset.copy;
+ if(!value){$('requestResult').textContent='Avval so‘rov matnini tayyorlang.';return;}
+ const subject=encodeURIComponent('MBM INTELLECT — yangi mijoz so‘rovi');
+ const body=encodeURIComponent(value);
+ window.location.href='mailto:Murodjonmamurov174@outlook.com?subject='+subject+'&body='+body;
+ $('requestResult').textContent='Email ilovasi ochilmoqda. Xatni tekshirib, yuborish tugmasini bosing.';
 });
 $('copyRequest').addEventListener('click',async()=>{
  const value=$('requestResult').dataset.copy;if(!value){$('requestResult').textContent='Avval so‘rov matnini tayyorlang.';return;}
