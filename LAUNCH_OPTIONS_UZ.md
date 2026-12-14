@@ -11,7 +11,12 @@ Tekshiruv sanasi: 2026-12-15
 
 ## To‘lov qabul qilish variantlari
 
-### 1. Click Business — eng sodda boshlang‘ich yo‘l
+### 1. Paynet Xolis — QR va to‘lov havolasi orqali tez qabul qilish
+Paynet'ning rasmiy Xolis xizmati o‘zini o‘zi band qilganlar va YaTTlarga shaxsiy QR-kod, to‘lov havolasini ulashish, hisob-faktura va NFC orqali to‘lov qabul qilishni taklif qiladi. Rasmiy FAQ'da Xolis QR uchun tadbirkor komissiyasi 0% deb ko‘rsatilgan; Yagona QR orqali to‘lovda 0,65% komissiya qo‘llanadi. Bu dastlab sayt ichidagi avtomatik checkout emas: mijozga QR yoki havola yuboriladi, pul Xolis biznes hamyoniga tushadi.
+- Rasmiy Xolis: https://paynet.uz/uz/xolis
+- Komissiya va yechib olish shartlari: https://paynet.uz/uz/xolis/faq
+
+### 2. Click Business — muqobil QR yo‘li
 Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxslarni qabul qilishini bildiradi. O‘zini o‘zi band qilganlar uchun Click Business ilovasida QR va hisob yuborish orqali to‘lov qabul qilish yo‘li bor. Bunda faoliyat turi amaldagi ruxsat etilgan ro‘yxatga mos bo‘lishi, foydalanuvchi identifikatsiyadan o‘tishi va Soliqdagi o‘zini o‘zi band qilganlik sertifikati talab qilinadi. 2026-yil 1-yanvardan amal qiladigan PF-50-son Farmon 2-ilovasining 32-bandida dasturiy ta’minot, axborot tizimlari, mobil ilovalar va veb-saytlarni ishlab chiqish hamda texnik qo‘llab-quvvatlash bevosita ko‘rsatilgan; MBM amalda aynan shu xizmatni bajarsa, Soliq ilovasida shu faoliyatni tanlash imkoniyatini tekshirish kerak. Xizmat mazmuniga mos kelmaydigan faoliyat kodini tanlamaslik kerak. Bu yo‘l avtomatik ravishda MBM saytiga API/webhook ulab bermaydi — avval QR/hisob orqali qo‘lda qabul qilish mumkin.
 - Rasmiy ro‘yxatdan o‘tish: https://business.click.uz/uz/register
 - O‘zini o‘zi band qilganlar yo‘riqnomasi: https://business.click.uz/uz/employed
@@ -27,7 +32,7 @@ Sayt yoki ilova uchun tayyor checkout va Open API taklif qiladi. Bankning rasmiy
 - Rasmiy ma’lumot: https://octobank.uz/uz/business/e-commerce
 
 ## To‘lov yo‘llarining muhim farqi
-- Click Business self-employed QR yo‘li: eng kam texnik to‘siq, lekin dastlab sayt ichidagi avtomatik checkout emas — QR yoki hisobni alohida yuborish usuli.
+- Paynet Xolis yoki Click Business self-employed QR yo‘li: eng kam texnik to‘siq; QR/havola mijozga alohida yuboriladi, avtomatik sayt checkout emas.
 - Click Merchant API / Payme Merchant API / OCTO internet acquiring: sayt ichidagi avtomatik checkout uchun; merchant onboarding, bank/soliq ma’lumotlari, shartnoma va server-side callback talab etiladi.
 - Payme Business Merchant API bo‘yicha rasmiy hujjatlarda yuridik maqomdagi subyektlar ko‘rsatilgani sababli, faqat self-employed maqom bilan to‘g‘ridan-to‘g‘ri Payme integratsiyasi mumkin deb va’da berilmaydi.
 
