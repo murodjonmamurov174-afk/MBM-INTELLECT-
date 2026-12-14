@@ -78,3 +78,44 @@ create policy "Users can view own subscriptions"
 -- Intentionally no browser policies for changing plan prices, marking orders paid,
 -- activating subscriptions, or writing financial ledger entries.
 -- Those actions must be performed by a verified server-side payment webhook.
+
+
+-- Enforce the active plan's authoritative price in the database itself.
+-- This prevents a browser client from creating a pending order with a modified amount.
+create or replace function public.validate_payment_order()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  selected_plan public.plans%rowtype;
+begin
+  select * into selected_plan
+  from public.plans
+  where id = new.plan_id and is_active = true;
+
+  if not found then
+    raise exception 'Selected plan is not active or does not exist';
+  end if;
+
+  if new.amount <> selected_plan.amount
+     or new.currency <> selected_plan.currency then
+    raise exception 'Payment amount or currency does not match the active plan';
+  end if;
+
+  -- Client-created orders must always start unconfirmed.
+  new.status := 'pending';
+  new.paid_at := null;
+  new.provider_transaction_id := null;
+  new.checkout_url := null;
+  return new;
+end;
+$$;
+
+drop trigger if exists validate_payment_order_before_insert on public.payment_orders;
+create trigger validate_payment_order_before_insert
+before insert on public.payment_orders
+for each row execute function public.validate_payment_order();
+
+revoke all on function public.validate_payment_order() from public;
