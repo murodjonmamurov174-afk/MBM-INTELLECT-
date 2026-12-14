@@ -35,7 +35,10 @@ assert(html.includes('navigator.clipboard.writeText(value)'), 'Copy fallback mis
 console.log('MBM smoke checks passed: HTML IDs, anchors, labels, required controls, JS syntax, email and copy flows.');
 
 assert(html.includes('src="./account.js"'), 'Supabase account module is not loaded');
-for (const id of ['accountName','accountEmail','accountPassword','accountSignup','accountLogin','accountLogout','accountRefresh','accountStatus','myRequests','myLedger']) {
+for (const id of ['accountName','accountEmail','accountPassword','accountSignup','accountLogin','accountLogout','accountRefresh','accountStatus','myRequests','myLedger','requestService','requestSubject','requestDetails','sendServiceRequest']) {
   assert(idSet.has(id), `Account UI element missing: ${id}`);
 }
 assert(fs.existsSync('account.js'), 'Supabase account module is missing');
+const account = fs.readFileSync('account.js', 'utf8');
+assert(account.includes("from('service_requests').insert"), 'Authenticated service request submission is missing');
+assert(account.includes("if (!user) throw new Error('Murojaat yuborish uchun avval tizimga kiring.')"), 'Service request must require an authenticated user');
