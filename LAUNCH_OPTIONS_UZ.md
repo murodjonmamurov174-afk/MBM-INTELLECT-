@@ -18,11 +18,11 @@ Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxs
 - 2026-yildagi ruxsat etilgan faoliyatlar ro‘yxati: https://www.lex.uz/uz/acts/7444738
 - Sayt API integratsiyasi uchun Click merchant tasdig‘i va server tomonda callback tekshiruvi kerak.
 
-### 2. Payme Business
+### 3. Payme Business
 Payme Merchant API orqali saytga integratsiya qilish mumkin. Payme Business rasmiy hujjatlarida Merchant API kassalari uchun yuridik maqomdagi tadbirkorlik subyektlari (masalan, YTT yoki MChJ) ko‘rsatilgan; oddiy o‘zini o‘zi band qilgan maqomi yetarli bo‘lmasligi mumkin. Merchant identifikatori va maxfiy kalit Payme tomonidan beriladi; maxfiy kalit serverda saqlanadi. Avval test merchant bilan sandbox sinovi, so‘ng live merchant tasdig‘i kerak.
 - API hujjati: https://docs.payme.uz/api/introduction/
 
-### 3. Octobank OCTO Internet Acquiring
+### 4. Octobank OCTO Internet Acquiring
 Sayt yoki ilova uchun tayyor checkout va Open API taklif qiladi. Bankning rasmiy sahifasiga ko‘ra KYC tekshiruvi, merchant hujjatlari va Octobank hisobvarag‘i talab qilinadi; tekshiruv odatda 3–5 ish kuni, umumiy ulanish jarayoni o‘rtacha 7 ish kunigacha.
 - Rasmiy ma’lumot: https://octobank.uz/uz/business/e-commerce
 
@@ -32,7 +32,7 @@ Sayt yoki ilova uchun tayyor checkout va Open API taklif qiladi. Bankning rasmiy
 - Payme Business Merchant API bo‘yicha rasmiy hujjatlarda yuridik maqomdagi subyektlar ko‘rsatilgani sababli, faqat self-employed maqom bilan to‘g‘ridan-to‘g‘ri Payme integratsiyasi mumkin deb va’da berilmaydi.
 
 ## Tavsiya etilgan tartib
-1. Dastlab Click Business orqali qonuniy merchant maqomini va QR/hisob orqali to‘lov qabul qilish imkoniyatini rasmiylashtirish.
+1. Avval Paynet Xolis ёки Click Business орқали ўзини ўзи банд қилганлик мақоми ва фаолият тури мос келса, QR/ҳавола орқали тўлов қабул қилишни расмийлаштириш.
 2. MBM xizmatlari, yakuniy narxlar, qaytarish shartlari va mijozga topshiriladigan natijani aniq belgilash.
 3. Supabase Free loyihasini yaratib, `supabase/schema.sql` va keyin `supabase/billing.sql` ni SQL Editor'da bajarish.
 4. Faqat Project URL va public anon/publishable keyni `supabase-config.js` ga kiritish. Service-role yoki merchant secret hech qachon brauzerga joylanmaydi.
