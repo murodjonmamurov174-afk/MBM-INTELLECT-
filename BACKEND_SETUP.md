@@ -18,3 +18,21 @@
 - A displayed balance must be calculated only from verified, posted ledger entries.
 - Payment provider webhooks, server-side ledger posting, AI services, email verification policy and production monitoring are not configured yet.
 - Do not collect real customer information until privacy notices, access controls and production security have been reviewed.
+
+## Paid-platform foundation
+
+- `supabase/billing.sql` adds plan catalog, payment orders, and subscriptions.
+- Browser users can only read active plans and their own orders/subscriptions.
+- Browser code cannot mark a payment as paid, change prices, activate a subscription, or write to the financial ledger.
+- Click/Payme confirmation must come from a verified server-side webhook before a subscription or ledger entry is activated.
+- No plan prices are published until the owner approves the actual product, limits, and price.
+
+## Still required before charging real customers
+
+1. A real Supabase Project URL and public publishable/anon key in `supabase-config.js`.
+2. Run `supabase/schema.sql`, then `supabase/billing.sql` in the Supabase SQL Editor.
+3. A verified Click or Payme merchant account and its private credentials, stored only as server-side secrets.
+4. A server-side payment callback/webhook that verifies provider signatures and updates payment orders, subscriptions, and ledger entries atomically.
+5. Owner-approved plan names, service limits, prices, refund terms, and customer support contact.
+
+Never place payment secrets or Supabase service-role keys in browser files or public GitHub.
