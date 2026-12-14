@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 const status = $('accountStatus');
 const requestsBox = $('myRequests');
 const ledgerBox = $('myLedger');
+const requestButton = $('sendServiceRequest');
 let client = null;
 
 function message(text, isError = false) {
@@ -78,6 +79,23 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY ||
     const { error } = await client.auth.signOut(); if (error) throw error;
   }));
   $('accountRefresh').addEventListener('click', () => run(refresh));
+  requestButton.addEventListener('click', () => run(async () => {
+    const serviceCode = $('requestService').value;
+    const subject = $('requestSubject').value.trim();
+    const details = $('requestDetails').value.trim();
+    if (!subject || !details) throw new Error('Murojaat mavzusi va tafsilotlarini kiriting.');
+    if (subject.length > 160 || details.length > 5000) throw new Error('Matn belgilangan hajmdan oshdi.');
+    const { data: { user }, error: authError } = await client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('Murojaat yuborish uchun avval tizimga kiring.');
+    const { error } = await client.from('service_requests').insert({
+      user_id: user.id, service_code: serviceCode, subject, details
+    });
+    if (error) throw error;
+    $('requestSubject').value = '';
+    $('requestDetails').value = '';
+    message('Murojaatingiz qabul qilindi.');
+  }));
   client.auth.onAuthStateChange(() => { refresh().catch(e=>message(e.message,true)); });
   refresh().catch(e=>message(e.message,true));
 }
