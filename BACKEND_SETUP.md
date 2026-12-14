@@ -23,6 +23,7 @@
 
 - `supabase/billing.sql` adds plan catalog, payment orders, and subscriptions.
 - Browser users can only read active plans and their own orders/subscriptions.
+- A database trigger checks that every new payment order matches the active plan's exact amount and currency, and forces new orders to remain pending; client-supplied provider identifiers are cleared.
 - Browser code cannot mark a payment as paid, change prices, activate a subscription, or write to the financial ledger.
 - Click/Payme confirmation must come from a verified server-side webhook before a subscription or ledger entry is activated.
 - No plan prices are published until the owner approves the actual product, limits, and price.
