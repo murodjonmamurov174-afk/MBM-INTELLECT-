@@ -107,6 +107,7 @@ begin
   -- Client-created orders must always start unconfirmed.
   new.status := 'pending';
   new.paid_at := null;
+  new.provider_order_id := null;
   new.provider_transaction_id := null;
   new.checkout_url := null;
   return new;
