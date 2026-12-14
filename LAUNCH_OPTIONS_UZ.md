@@ -12,7 +12,9 @@ Tekshiruv sanasi: 2026-12-15
 ## To‘lov qabul qilish variantlari
 
 ### 1. Paynet Xolis — QR va to‘lov havolasi orqali tez qabul qilish
-Paynet'ning rasmiy Xolis xizmati o‘zini o‘zi band qilganlar va YaTTlarga shaxsiy QR-kod, to‘lov havolasini ulashish, hisob-faktura va NFC orqali to‘lov qabul qilishni taklif qiladi. Rasmiy FAQ'da Xolis QR uchun tadbirkor komissiyasi 0% deb ko‘rsatilgan; Yagona QR orqali to‘lovda 0,65% komissiya qo‘llanadi. Bu dastlab sayt ichidagi avtomatik checkout emas: mijozga QR yoki havola yuboriladi, pul Xolis biznes hamyoniga tushadi.
+Paynet'нинг расмий Xolis хизмати ўзини ўзи банд қилганлар ва ЯТТларга шахсий QR-код, тўлов ҳаволасини улашиш, ҳисоб-фактура ва NFC орқали тўлов қабул қилишни таклиф қилади. Расмий FAQ'да Xolis QR учун тадбиркор комиссияси 0% деб кўрсатилган; Ягона QR орқали тўловда 0,65% комиссия қўлланади. Бу дастлаб сайт ичидаги автоматик checkout эмас: мижозга QR ёки ҳавола юборилади, пул Xolis бизнес ҳамёнига тушади.
+
+Ишга тушириш тартиби: Paynet иловасини ўрнатиш → Xolis хизматини очиш → Face ID орқали шахсни тасдиқлаш → рухсат этилган фаолият турини танлаш → QR/ҳаволани олиш ва мижозга юбориш. Xolis FAQ'га кўра, Paynet картасига чиқариш 0%, Uzcard/HUMO картасига 0,9%, банк ҳисоб рақамига 1%, нақд олиш 1% комиссия билан амалга оширилади. Бу комиссиялар Xolis FAQ'даги шартлар; уланишдан олдин иловадаги амалдаги тарифни текшириш керак.
 - Rasmiy Xolis: https://paynet.uz/uz/xolis
 - Komissiya va yechib olish shartlari: https://paynet.uz/uz/xolis/faq
 
