@@ -20,3 +20,5 @@ jobs:
           node-version: 22
       - name: Run website smoke checks
         run: node tests/smoke-check.js
+      - name: Run backend safety checks
+        run: node tests/backend-safety-check.js
