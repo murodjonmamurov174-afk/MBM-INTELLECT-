@@ -87,7 +87,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = pg_catalog, public, pg_temp
-as $
+as $$
 declare
   selected_plan public.plans%rowtype;
 begin
