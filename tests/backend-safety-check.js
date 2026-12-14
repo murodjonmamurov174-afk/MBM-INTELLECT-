@@ -21,5 +21,6 @@ assert.match(billing, /create or replace function public\.validate_payment_order
 assert.match(billing, /new\.amount <> selected_plan\.amount/i, 'Payment amount must match the active plan.');
 assert.match(billing, /new\.currency <> selected_plan\.currency/i, 'Payment currency must match the active plan.');
 assert.match(billing, /new\.status := 'pending'/i, 'Client-created payment orders must remain pending.');
+assert.match(billing, /new\.provider_order_id := null/i, 'Clients must not choose provider order identifiers.');
 
 console.log('MBM backend safety checks passed.');
