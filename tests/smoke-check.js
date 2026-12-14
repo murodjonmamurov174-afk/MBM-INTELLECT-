@@ -41,4 +41,5 @@ for (const id of ['accountName','accountEmail','accountPassword','accountSignup'
 assert(fs.existsSync('account.js'), 'Supabase account module is missing');
 const account = fs.readFileSync('account.js', 'utf8');
 assert(account.includes("from('service_requests').insert"), 'Authenticated service request submission is missing');
+for (const code of ['BUSINESS_AI','VOICE_AI','COMPLAINT_CONTROL']) assert(html.includes(`value="${code}"`), `Service code ${code} is missing from request form`);
 assert(account.includes("if (!user) throw new Error('Murojaat yuborish uchun avval tizimga kiring.')"), 'Service request must require an authenticated user');
