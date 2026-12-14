@@ -86,8 +86,8 @@ create or replace function public.validate_payment_order()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
-as $$
+set search_path = pg_catalog, public, pg_temp
+as $
 declare
   selected_plan public.plans%rowtype;
 begin
