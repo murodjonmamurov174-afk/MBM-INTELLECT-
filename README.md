@@ -11,7 +11,7 @@ Rasmiy sayt: https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
 
 ## Ishga tushirish va to‘lov variantlari
 
-O‘zbekistonda Click Business, Payme Business va OCTO ulanish yo‘llari, merchant talablari va xavfsiz ishga tushirish tartibi: [`LAUNCH_OPTIONS_UZ.md`](LAUNCH_OPTIONS_UZ.md).
+O‘zbekistonda Paynet Xolis, Click Business, Payme Business va OCTO ulanish yo‘llari: [`LAUNCH_OPTIONS_UZ.md`](LAUNCH_OPTIONS_UZ.md). Saytdagi pullik pilot xizmatlarni bajarish tartibi: [`SERVICE_DELIVERY_PLAYBOOK_UZ.md`](SERVICE_DELIVERY_PLAYBOOK_UZ.md).
 
 ## Avtomatik tekshiruvlar
 
