@@ -23,6 +23,19 @@ create table if not exists public.service_requests (
 
 -- Immutable financial ledger. Only trusted server-side code using the service role
 -- may create entries after verifying a real payment or authorized adjustment.
+-- Enforce request-size limits in the database as well as in the browser.
+-- NOT VALID preserves any historical rows while enforcing new inserts/updates.
+alter table public.service_requests
+  drop constraint if exists service_requests_subject_length_check;
+alter table public.service_requests
+  add constraint service_requests_subject_length_check
+  check (char_length(subject) between 1 and 160) not valid;
+alter table public.service_requests
+  drop constraint if exists service_requests_details_length_check;
+alter table public.service_requests
+  add constraint service_requests_details_length_check
+  check (char_length(details) between 1 and 5000) not valid;
+
 create table if not exists public.ledger_entries (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete restrict,
