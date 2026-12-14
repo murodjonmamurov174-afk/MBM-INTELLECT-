@@ -68,7 +68,7 @@ $('makeRequest').addEventListener('click',()=>{
  const phoneDigits=contact.replace(/\D/g,'');
  const isPhone=phoneDigits.length>=9&&phoneDigits.length<=15;
  if(!isEmail&&!isPhone){$('requestResult').textContent='Telefon raqamini xalqaro formatda yoki to‘g‘ri email manzilini kiriting.';return;}
- const body='MBM INTELLECT — pullik pilot xizmat buyurtmasi\\nXizmat va narx: '+$('service').value+'\\nTalab: '+need+'\\nMijoz aloqasi: '+contact+'\\n\\nIltimos, ish hajmi, muddati va xavfsiz to‘lov rekvizitlarini tasdiqlang.';
+ const body='MBM INTELLECT — pullik pilot xizmat buyurtmasi\nXizmat va narx: '+$('service').value+'\nTalab: '+need+'\nMijoz aloqasi: '+contact+'\n\nIltimos, ish hajmi, muddati va xavfsiz to‘lov rekvizitlarini tasdiqlang.';
  $('requestResult').textContent=body;$('requestResult').dataset.copy=body;
 });
 $('sendRequest').addEventListener('click',()=>{
