@@ -56,7 +56,12 @@ $('analyze').addEventListener('click',()=>{
 $('clear').addEventListener('click',()=>{$('complaint').value='';$('result').style.display='none';});
 $('makeRequest').addEventListener('click',()=>{
  const need=$('need').value.trim();if(!need){$('requestResult').textContent='Iltimos, talabingizni yozing.';return;}
- const contact=$('customerContact').value.trim();if(!contact){$('requestResult').textContent='Aloqa telefoningiz yoki emailingizni kiriting.';return;}
+ const contact=$('customerContact').value.trim();
+ if(!contact){$('requestResult').textContent='Aloqa telefoningiz yoki emailingizni kiriting.';return;}
+ const isEmail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(contact);
+ const phoneDigits=contact.replace(/\\D/g,'');
+ const isPhone=phoneDigits.length>=9&&phoneDigits.length<=15;
+ if(!isEmail&&!isPhone){$('requestResult').textContent='Telefon raqamini xalqaro formatda yoki to‘g‘ri email manzilini kiriting.';return;}
  const body='MBM INTELLECT — xizmat so‘rovi\nYo‘nalish: '+$('service').value+'\nTalab: '+need+'\nMijoz aloqasi: '+contact;
  $('requestResult').textContent=body;$('requestResult').dataset.copy=body;
 });
@@ -65,7 +70,9 @@ $('sendRequest').addEventListener('click',()=>{
  if(!value){$('requestResult').textContent='Avval so‘rov matnini tayyorlang.';return;}
  const subject=encodeURIComponent('MBM INTELLECT — yangi mijoz so‘rovi');
  const body=encodeURIComponent(value);
- window.location.href='mailto:Murodjonmamurov174@outlook.com?subject='+subject+'&body='+body;
+ const mailto='mailto:Murodjonmamurov174@outlook.com?subject='+subject+'&body='+body;
+ if(mailto.length>1800){$('requestResult').textContent='So‘rov email havolasi uchun uzun. “Nusxa olish” tugmasini bosing va emailga joylang.';return;}
+ window.location.href=mailto;
  $('requestResult').textContent='Email ilovasi ochildi. Qabul qiluvchi va xat matnini tekshirib, yuborish tugmasini bosing.';
 });
 $('copyRequest').addEventListener('click',async()=>{
