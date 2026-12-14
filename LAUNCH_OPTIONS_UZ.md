@@ -49,3 +49,24 @@ Sayt yoki ilova uchun tayyor checkout va Open API taklif qiladi. Bankning rasmiy
 
 ## Muhim cheklov
 To‘lov provayderining merchant tasdig‘i, haqiqiy Supabase loyiha kalitlari va server secret'lari bo‘lmasdan haqiqiy pul qabul qilishni xavfsiz tarzda faollashtirib bo‘lmaydi. Demo tugmasi yoki soxta balans yaratish daromad hisoblanmaydi.
+
+
+## 2026-12-15: amaliy ulanish bo‘yicha aniqlashtirish
+
+### Eng tez qonuniy tushum yo‘li — Click Business QR
+Click'нинг расмий саҳифаси ўзини ўзи банд қилган шахслар ҳам merchant сифатида рўйхатдан ўтиши мумкинлигини тасдиқлайди. Рўйхатдан ўтишдан кейин QR орқали тўлов қабул қилиш мумкин. Бу MBM сайтида автоматик checkout degani emas: mijoz QR'ni skanerlaydi va to‘lovni Click ilovasida tasdiqlaydi.
+- Rasmiy ariza: https://business.click.uz/uz/register
+- O‘zini o‘zi band qilganlar yo‘li: https://business.click.uz/uz/employed
+- Click Business rasmiy tariflari va sayt integratsiyasi: https://business.click.uz/uz
+- Click Business aloqa markazi: +998 71 231 0880; info@click.uz
+
+### MBM saytiga avtomatik to‘lov ulash
+Click rasmiy sahifasida sayt integratsiyasi alohida xizmat sifatida ko‘rsatilgan; xizmatlar uchun e’lon qilingan komissiya 2,5% gacha diapazonda. Yakuniy tarif va texnik API parametrlari Click merchant arizasi tasdiqlangach beriladi. API hujjatlari: https://docs.click.uz/ . Payme Merchant API esa serverdan JSON-RPC so‘rovlarini qabul qiladi; rasmiy protokol va metodlar: https://developer.help.paycom.uz/metody-merchant-api/ va https://developer.help.paycom.uz/protokol-merchant-api/ .
+
+### Ishga tushirish uchun hali zarur bo‘lgan real qiymatlar
+1. Supabase Project URL va public anon/publishable key — faqat brauzer konfiguratsiyasi uchun.
+2. Supabase loyihasida SQL sxemalarini bajarish va Edge Function deploy qilish.
+3. Click merchant tasdig‘i va Click bergan Service ID, Merchant ID, User ID hamda maxfiy secret — faqat Supabase server secrets ichiga kiritiladi. Yoki Payme kassasi tasdig‘i va Payme merchant kaliti — faqat server secrets ichiga.
+4. Provayderning test muhitida prepare/complete yoki Merchant API sinovlari, takroriy callback va qaytarish sinovi.
+
+Bu qiymatlarning hech biri hozir repozitoriyda mavjud emas. Shu sababli hozircha haqiqiy tranzaksiyani boshlash yoki pul tushganini ko‘rsatish mumkin emas. Maxfiy kalit, karta raqami, CVV, SMS-kod yoki parolni чатга юборманг. Merchant secret'лар фақат Supabase Dashboard → Edge Functions → Secrets орқали киритилади.
