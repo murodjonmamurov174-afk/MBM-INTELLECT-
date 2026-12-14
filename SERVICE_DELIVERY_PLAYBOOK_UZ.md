@@ -20,10 +20,10 @@ Ushbu qo‘llanma saytda ko‘rsatilgan uchta pullik pilot xizmatni mijozga aniq
 ## 3. PRO — 799 000 so‘m
 **Natija:** 30 tagacha murojaat uchun to‘liq mijozlar bilan ishlash to‘plami.
 - START xizmatидаги тўлиқ сарлаш жадвали.
-- Мурожаат турлари бўйича гуруҳлаш ва устуворлик.
-- 10 тагача тайёр жавоб шаблони.
-- Мурожаатлар ҳолатини кузатиш учун содда жадвал.
-- Якуний қисқа хулоса ва амалий тавсиялар.
+- Murojaat turlari bo‘yicha guruhlash va ustuvorlik.
+- 10 tagacha tayyor javob shabloni.
+- Murojaatlar holatini kuzatish uchun sodda jadval.
+- Yakuniy qisqa xulosa va amaliy tavsiyalar.
 
 ## Buyurtmani bajarish tartibi
 1. Saytdan buyurtma keladi; mijoz bilan aloqa va talab tasdiqlanadi.
@@ -38,5 +38,5 @@ Ushbu qo‘llanma saytda ko‘rsatilgan uchta pullik pilot xizmatni mijozga aniq
 - Tibbiy, huquqiy yoki moliyaviy yakuniy xulosa sifatida taqdim etmang; xizmat ma’muriy saralash va ish jarayonini tartibga solish bilan cheklansin.
 - To‘lov tasdiqlanmasdan saytdagi yoki ichki jadvaldagi balansga pul yozmang.
 
-## Narx va va’dалар
+## Narx va va’dalar
 Saytdagi narxlar pilot xizmatlar uchun. Har bir buyurtmada hajm, muddat, til, format va qaytarish sharti alohida tasdiqlanadi. Avtomatik AI, doimiy obuna yoki kafolatlangan biznes natijasi deb reklama qilinmaydi.
