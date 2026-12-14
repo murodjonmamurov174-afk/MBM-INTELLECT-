@@ -12,18 +12,23 @@ Tekshiruv sanasi: 2026-12-15
 ## To‘lov qabul qilish variantlari
 
 ### 1. Click Business — eng sodda boshlang‘ich yo‘l
-Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxslarni qabul qilishini bildiradi. O‘zini o‘zi band qilganlar Click Business orqali QR va hisob yuborish bilan to‘lov qabul qilishni boshlashi mumkin; buning uchun Soliq tizimidagi o‘zini o‘zi band qilganlik sertifikati kerak.
+Click rasmiy sahifasi o‘zini o‘zi band qilgan shaxslar, YTT va yuridik shaxslarni qabul qilishini bildiradi. O‘zini o‘zi band qilganlar uchun Click Business ilovasida QR va hisob yuborish orqali to‘lov qabul qilish yo‘li bor. Bunda faoliyat turi amaldagi ruxsat etilgan ro‘yxatga mos bo‘lishi, foydalanuvchi identifikatsiyadan o‘tishi va Soliqdagi o‘zini o‘zi band qilganlik sertifikati talab qilinadi. Bu yo‘l avtomatik ravishda MBM saytiga API/webhook ulab bermaydi — avval QR/hisob orqali qo‘lda qabul qilish mumkin.
 - Rasmiy ro‘yxatdan o‘tish: https://business.click.uz/uz/register
 - O‘zini o‘zi band qilganlar yo‘riqnomasi: https://business.click.uz/uz/employed
 - Sayt API integratsiyasi uchun Click merchant tasdig‘i va server tomonda callback tekshiruvi kerak.
 
 ### 2. Payme Business
-Payme Merchant API orqali saytga integratsiya qilish mumkin. Merchant identifikatori va maxfiy kalit Payme tomonidan beriladi; maxfiy kalit serverda saqlanadi.
+Payme Merchant API orqali saytga integratsiya qilish mumkin. Payme Business rasmiy hujjatlarida Merchant API kassalari uchun yuridik maqomdagi tadbirkorlik subyektlari (masalan, YTT yoki MChJ) ko‘rsatilgan; oddiy o‘zini o‘zi band qilgan maqomi yetarli bo‘lmasligi mumkin. Merchant identifikatori va maxfiy kalit Payme tomonidan beriladi; maxfiy kalit serverda saqlanadi. Avval test merchant bilan sandbox sinovi, so‘ng live merchant tasdig‘i kerak.
 - API hujjati: https://docs.payme.uz/api/introduction/
 
 ### 3. Octobank OCTO Internet Acquiring
 Sayt yoki ilova uchun tayyor checkout va Open API taklif qiladi. Bankning rasmiy sahifasiga ko‘ra KYC tekshiruvi, merchant hujjatlari va Octobank hisobvarag‘i talab qilinadi; tekshiruv odatda 3–5 ish kuni, umumiy ulanish jarayoni o‘rtacha 7 ish kunigacha.
 - Rasmiy ma’lumot: https://octobank.uz/uz/business/e-commerce
+
+## To‘lov yo‘llarining muhim farqi
+- Click Business self-employed QR yo‘li: eng kam texnik to‘siq, lekin dastlab sayt ichidagi avtomatik checkout emas — QR yoki hisobni alohida yuborish usuli.
+- Click Merchant API / Payme Merchant API / OCTO internet acquiring: sayt ichidagi avtomatik checkout uchun; merchant onboarding, bank/soliq ma’lumotlari, shartnoma va server-side callback talab etiladi.
+- Payme Business Merchant API bo‘yicha rasmiy hujjatlarda yuridik maqomdagi subyektlar ko‘rsatilgani sababli, faqat self-employed maqom bilan to‘g‘ridan-to‘g‘ri Payme integratsiyasi mumkin deb va’da berilmaydi.
 
 ## Tavsiya etilgan tartib
 1. Dastlab Click Business orqali qonuniy merchant maqomini va QR/hisob orqali to‘lov qabul qilish imkoniyatini rasmiylashtirish.
