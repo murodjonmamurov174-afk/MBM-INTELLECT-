@@ -56,7 +56,7 @@ drop policy if exists "Users can view own ledger entries" on public.ledger_entri
 create policy "Users can view own ledger entries" on public.ledger_entries for select to authenticated using (auth.uid() = user_id);
 
 create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path = public
+returns trigger language plpgsql security definer set search_path = pg_catalog, public, pg_temp
 as $$
 begin
   insert into public.profiles(id, full_name)
