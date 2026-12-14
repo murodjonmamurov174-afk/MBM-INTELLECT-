@@ -16,9 +16,9 @@ section{padding:58px 0;border-top:1px solid #17283d}h2{font-size:clamp(26px,4vw,
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#">MBM INTELLECT</a><nav class="navlinks"><a href="#services">Xizmatlar</a><a href="#demo">Sinab ko‘rish</a><a href="#order">Buyurtma</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#">MBM INTELLECT</a><nav class="navlinks"><a href="#services" data-i18n="navServices">Xizmatlar</a><a href="#demo" data-i18n="navDemo">Sinab ko‘rish</a><a href="#order" data-i18n="navOrder">Buyurtma</a><select id="language" aria-label="Language" style="width:auto;padding:7px;background:#081626"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ar">العربية</option></select></nav></div></header>
 <main>
-<div class="hero"><div class="wrap"><div class="eyebrow">O‘ZBEK TILIDA · AMALIY TEXNOLOGIYA</div><h1>Biznesdagi ishlarni <span>tartibga solamiz</span></h1><p class="lead">MBM INTELLECT — murojaatlarni saralash va kundalik biznes jarayonlarini soddalashtirish uchun ishlab chiqilayotgan mahalliy raqamli loyiha.</p><div class="actions"><a class="btn primary" href="#demo">Demoni ishga tushirish</a><a class="btn" href="#order">Buyurtma tayyorlash</a></div></div></div>
+<div class="hero"><div class="wrap"><div class="eyebrow" data-i18n="eyebrow">GLOBAL · AMALIY RAQAMLI TEXNOLOGIYA</div><h1>Biznesdagi ishlarni <span>tartibga solamiz</span></h1><p class="lead" data-i18n="lead">MBM INTELLECT — dunyo bo‘ylab bizneslar uchun murojaatlarni saralash va kundalik jarayonlarni soddalashtirishga mo‘ljallangan raqamli platforma.</p><p class="sub" data-i18n="globalNote">Tilni tanlang. Platforma hozircha xalqaro ko‘rinish va demo bosqichida; real to‘lovlar va server xizmatlari alohida sozlanadi.</p><div class="actions"><a class="btn primary" href="#demo">Demoni ishga tushirish</a><a class="btn" href="#order">Buyurtma tayyorlash</a></div></div></div>
 <section id="services"><div class="wrap"><h2>Amaliy xizmat yo‘nalishlari</h2><p class="sub">Quyidagi xizmatlar loyiha takliflari. Hozir ishlaydigan vosita — murojaatni dastlabki saralash demosi.</p><div class="grid">
 <article class="card"><div class="tag">01 · BUSINESS</div><h3>Biznes jarayonlari</h3><p>Takroriy ishlarni aniqlash, vazifalarni tartiblash va ish jarayoni uchun sodda raqamli reja tayyorlash.</p></article>
 <article class="card"><div class="tag">02 · VOICE</div><h3>Ovozli murojaatlar</h3><p>Ovozli murojaatlarni matnga aylantirish va keyinchalik mavzu bo‘yicha saralash yechimi.</p></article>
@@ -65,4 +65,16 @@ $('copyRequest').addEventListener('click',async()=>{
  catch(e){$('requestResult').textContent=value+' (Matnni bosib ushlab nusxa oling.)';}
 });
 </script>
-</body></html>
+<script>
+const translations={
+uz:{navServices:"Xizmatlar",navDemo:"Sinab ko‘rish",navOrder:"Buyurtma",eyebrow:"GLOBAL · AMALIY RAQAMLI TEXNOLOGIYA",title:"Biznesdagi ishlarni tartibga solamiz",lead:"MBM INTELLECT — dunyo bo‘ylab bizneslar uchun murojaatlarni saralash va kundalik jarayonlarni soddalashtirishga mo‘ljallangan raqamli platforma.",globalNote:"Tilni tanlang. Platforma hozircha xalqaro ko‘rinish va demo bosqichida; real to‘lovlar va server xizmatlari alohida sozlanadi."},
+en:{navServices:"Services",navDemo:"Try demo",navOrder:"Request service",eyebrow:"GLOBAL · PRACTICAL DIGITAL TECHNOLOGY",title:"We make business workflows simpler",lead:"MBM INTELLECT is a digital platform concept for organizing customer requests and simplifying everyday business workflows worldwide.",globalNote:"Choose your language. The platform currently provides an international-facing website and browser demo; live payments and server services require separate setup."},
+ru:{navServices:"Услуги",navDemo:"Демо",navOrder:"Заявка",eyebrow:"ГЛОБАЛЬНЫЕ · ЦИФРОВЫЕ РЕШЕНИЯ",title:"Упрощаем бизнес-процессы",lead:"MBM INTELLECT — цифровая платформа для обработки обращений и упрощения повседневных бизнес-процессов по всему миру.",globalNote:"Выберите язык. Сейчас доступны международная версия сайта и демо в браузере; реальные платежи и серверные услуги требуют отдельной настройки."},
+tr:{navServices:"Hizmetler",navDemo:"Demoyu dene",navOrder:"Talep oluştur",eyebrow:"KÜRESEL · DİJİTAL ÇÖZÜMLER",title:"İş süreçlerini kolaylaştırıyoruz",lead:"MBM INTELLECT, dünya çapındaki işletmeler için müşteri taleplerini düzenlemeyi ve günlük iş süreçlerini kolaylaştırmayı amaçlayan dijital platform konseptidir.",globalNote:"Dilinizi seçin. Şu anda çok dilli web sitesi ve tarayıcı demosu sunulmaktadır; canlı ödemeler ve sunucu hizmetleri ayrıca yapılandırılmalıdır."},
+ar:{navServices:"الخدمات",navDemo:"جرّب العرض",navOrder:"طلب خدمة",eyebrow:"حلول رقمية عالمية",title:"نبسّط إجراءات الأعمال",lead:"MBM INTELLECT منصة رقمية تهدف إلى تنظيم طلبات العملاء وتبسيط إجراءات الأعمال اليومية حول العالم.",globalNote:"اختر لغتك. يتوفر حالياً موقع متعدد اللغات وتجربة توضيحية في المتصفح؛ وتتطلب المدفوعات الحقيقية وخدمات الخادم إعداداً منفصلاً."}
+};
+const language=document.getElementById("language");
+function setLanguage(code){const t=translations[code]||translations.uz;document.documentElement.lang=code;document.documentElement.dir=code==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});const h=document.querySelector("h1");if(h){const titles={uz:["Biznesdagi ishlarni ","tartibga solamiz"],en:["We make business workflows ","simpler"],ru:["Упрощаем ","бизнес-процессы"],tr:["İş süreçlerini ","kolaylaştırıyoruz"],ar:["نبسّط ","إجراءات الأعمال"]};h.textContent=(titles[code]||titles.uz).join("");}localStorage.setItem("mbm-language",code);}
+language.addEventListener("change",e=>setLanguage(e.target.value));
+const saved=localStorage.getItem("mbm-language")||"uz";language.value=saved;setLanguage(saved);
+</script></body></html>
