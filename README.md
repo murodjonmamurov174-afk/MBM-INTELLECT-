@@ -1,36 +1,50 @@
 # MBM INTELLECT
 
-Rasmiy sayt: https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
+**A practical digital-services pilot for customer-request triage and small-business workflow support.**
 
-## Hozirgi holat
+🌐 **Live website:** https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
 
-- Sayt GitHub Pages orqali statik HTML sifatida joylashtirilgan.
-- Asosiy sahifa: `index.html`.
-- Murojaat tahlili tugmasi hozircha brauzer ichidagi kalit-so'zli demo; AI serveriga so'rov yubormaydi.
-- Foydalanuvchi hisobi, haqiqiy balans, to'lov qabul qilish va daromad hisoblash tizimlari ulanmagan.
+## What it offers
+- Browser-based customer-message triage demo using keyword rules.
+- Human-reviewed pilot services for sorting customer requests and documenting business workflows.
+- Interface language options: Uzbek, English, Russian, Turkish and Arabic.
 
-## Ishga tushirish va to‘lov variantlari
+## Current launch status — December 2026
+MBM INTELLECT is publicly hosted on GitHub Pages and can be opened internationally. It is an early-stage demonstration and service pilot, not yet a fully automated SaaS product.
 
-O‘zbekistonda Paynet Xolis, Click Business, Payme Business va OCTO ulanish yo‘llari: [`LAUNCH_OPTIONS_UZ.md`](LAUNCH_OPTIONS_UZ.md). Saytdagi pullik pilot xizmatlarni bajarish tartibi: [`SERVICE_DELIVERY_PLAYBOOK_UZ.md`](SERVICE_DELIVERY_PLAYBOOK_UZ.md).
+- The triage demo runs locally in the visitor's browser; submitted demo text is not sent to an AI server.
+- Paid pilot work is delivered manually after scope and timing are agreed.
+- Automated payments, verified user accounts, persistent request storage and server-side AI are not enabled until their integrations are configured and tested.
+- The site does not collect bank-card details.
 
-## Avtomatik tekshiruvlar
+## Pilot services
+The public site describes three initial service packages. Prices and scope must be confirmed with the project operator before work begins.
 
-Har bir push va pull request'da GitHub Actions quyidagilarni tekshiradi:
+## Languages
+Uzbek · English · Russian · Turkish · Arabic
 
-- HTML ID'lari, ichki havolalar, label bog'lanishlari va JavaScript sintaksisi.
-- Backend xavfsizlik qoidalari: maxfiy kalitlar brauzer fayllarida bo'lmasligi, ledger yozuvlari faqat server tomonda bajarilishi va to'lov buyurtmalari dastlab `pending` bo'lishi.
+## Contact / orders
+Use the order section on the [MBM INTELLECT website](https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/). The order form prepares an email request; it is not an automated checkout.
 
-Tekshiruvlar: `node tests/smoke-check.js` va `node tests/backend-safety-check.js`.
+## For early users and partners
+Feedback from small businesses, independent professionals and potential pilot customers is welcome. Please describe the workflow problem, expected outcome and preferred contact method through the website.
 
-## Ishga tushirish
+## Technical checks
+The repository includes automated smoke and backend-safety checks:
+- `node tests/smoke-check.js`
+- `node tests/backend-safety-check.js`
 
-GitHub Pages sozlamalarida `main` branch va `/(root)` papkasi tanlangan bo'lishi kerak. Sayt `index.html` faylidan ochiladi.
+## Security
+Never publish API keys, passwords, payment credentials or private customer data in this repository or browser-side code.
 
-## Keyingi zarur integratsiyalar
+---
 
-1. Server/API: xavfsiz backend va maxfiy kalitlarni server muhitida saqlash.
-2. AI: tanlangan model provayderi va API kaliti.
-3. To'lov: O'zbekistonda faol merchant hisob va provayder tasdiqlagan API/webhook.
-4. Hisob/balans: serverdagi ma'lumotlar bazasi, autentifikatsiya va tranzaksiya jurnali.
+# O‘zbekcha
 
-**Xavfsizlik:** API kalitlari, parollar va bank ma'lumotlarini ochiq HTML/JavaScript yoki GitHub repozitoriyiga joylamang.
+MBM INTELLECT — mijoz murojaatlarini dastlabki saralash va kichik biznes ish jarayonlarini tartibga solishga qaratilgan raqamli xizmatlar loyihasi.
+
+**Sayt:** https://murodjonmamurov174-afk.github.io/MBM-INTELLECT-/
+
+Loyiha hozir xalqaro miqyosda ochiq demo va qo‘lda bajariladigan pilot xizmatlar bosqichida. Murojaat saralash demosi brauzerda kalit so‘zlar asosida ishlaydi. Avtomatik AI serveri, haqiqiy foydalanuvchi hisobi, doimiy ma’lumotlar bazasi va onlayn to‘lovlar hali ishga tushirilmagan. Buyurtma hajmi va muddati oldindan kelishiladi.
+
+Sayt interfeysida o‘zbek, ingliz, rus, turk va arab tillari mavjud.
