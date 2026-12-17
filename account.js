@@ -59,7 +59,11 @@ async function run(action) {
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY ||
     SUPABASE_URL.includes('YOUR_PROJECT') || SUPABASE_ANON_KEY.includes('YOUR_PUBLIC')) {
   message('Backend hali sozlanmagan: Supabase Project URL va public publishable/anon key kerak.', true);
-  $('accountSignup').disabled = $('accountLogin').disabled = true;
+  // Disable every backend-dependent action while the project credentials are placeholders.
+  ['accountSignup','accountLogin','accountLogout','accountRefresh','sendServiceRequest']
+    .forEach((id) => { const button = $(id); if (button) button.disabled = true; });
+  requestsBox.textContent = 'Kabinet vaqtincha faol emas: Supabase ulanishi sozlanmagan.';
+  ledgerBox.textContent = 'Hisob yozuvlari Supabase ulangandan keyin ko‘rsatiladi.';
 } else {
   client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
